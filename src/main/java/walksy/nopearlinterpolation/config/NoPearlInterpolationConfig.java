@@ -11,7 +11,7 @@ import main.walksy.lib.api.config.option.Options;
 public final class NoPearlInterpolationConfig implements WalksyLibApi {
     public static boolean modEnabled = true;
     public static boolean interpolateNameTag = false;
-    public static boolean interpolateHitbox = true;
+    public static boolean interpolateHitbox = false;
     public static boolean ghostEnabled = false;
     public static int ghostOpacity = 50;
 
@@ -22,13 +22,10 @@ public final class NoPearlInterpolationConfig implements WalksyLibApi {
             .category(Category.builder("General")
                 .group(OptionGroup.builder("General")
                     .option(Options.ofBoolean("Mod Enabled", () -> modEnabled, true, value -> modEnabled = value)
-                        .description("Draws players where their ender pearl landed instead of sliding there")
                         .build())
                     .option(Options.ofBoolean("Interpolate Name Tag", () -> interpolateNameTag, false, value -> interpolateNameTag = value)
-                        .description("Lets the name tag slide like vanilla instead of staying above where the player really is")
                         .build())
-                    .option(Options.ofBoolean("Interpolate Hitbox", () -> interpolateHitbox, true, value -> interpolateHitbox = value)
-                        .description("Lets the drawn hitbox (F3 + B or a hitbox mod) slide behind like vanilla. Turning this off draws it where the player really is instead. This only changes what you see, not where the player can be hit")
+                    .option(Options.ofBoolean("Interpolate Hitbox", () -> interpolateHitbox, false, value -> interpolateHitbox = value)
                         .build())
                     .build())
                 .group(OptionGroup.builder("Ghost")
@@ -37,7 +34,6 @@ public final class NoPearlInterpolationConfig implements WalksyLibApi {
                         .build())
                     .option(Options.ofNumber("Ghost Opacity", () -> ghostOpacity, 50, value -> ghostOpacity = value)
                         .range(0, 100, 1)
-                        .description("Opacity of the ghost in percent")
                         .availability(() -> ghostEnabled, AvailabilityMode.HIDE)
                         .build())
                     .build())
