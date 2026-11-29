@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "nopearlinterpolation",
+  "version": "${version}",
+  "name": "No Pearl Interpolation",
+  "description": "Removes the interpolation on other players' model when their ender pearl lands",
+  "authors": [
+    "Walksy"
+  ],
+  "contact": {
+    "issues": "https://github.com/Walksy/NoPearlInterpolation/issues",
+    "sources": "https://github.com/Walksy/NoPearlInterpolation",
+    "homepage": "https://discord.com/invite/zeu7uNuBWY"
+  },
+  "license": "MIT",
+  "icon": "assets/walksy/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "walksy.nopearlinterpolation.NoPearlInterpolation"
+    ],
+    "walksylib": [
+      "walksy.nopearlinterpolation.config.NoPearlInterpolationConfig"
+    ]
+  },
+  "mixins": [
+    "nopearlinterpolation.mixins.json"
+  ],
+  "accessWidener": "nopearlinterpolation.accesswidener",
+  "depends": {
+    "minecraft": "${minecraft_dependency}",
+    "java": ">=${java_version}",
+    "fabric-api": "*",
+    "walksylib": ">=2.0.1"
+  }
+}

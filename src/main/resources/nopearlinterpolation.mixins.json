@@ -1,0 +1,18 @@
+{
+	"required": true,
+	"package": "walksy.nopearlinterpolation.mixin",
+	"compatibilityLevel": "JAVA_${java_version}",
+	"client": [
+		"CustomHitboxesMixin",
+		"EntityHitboxDebugRendererMixin",
+		"EntityMixin",
+		"EntityRendererMixin",
+		"PolyHitboxMixin",
+		"RenderSetupAccessor",
+		"RenderTypeMixin",
+		"TextureBindingAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
